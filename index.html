@@ -1193,6 +1193,70 @@
       .jr-arrow svg { animation: none !important; }
       .mm-mark { transform: scaleX(1) !important; opacity: .95 !important; }
     }
+
+    /* ══════════ CONTENT PILLARS: five pillars, one table, zero fluff ══════════ */
+    .pillars-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .pillars-table {
+      width: 100%; min-width: 780px; border-collapse: separate; border-spacing: 0;
+      background: #fff; border: 2px solid var(--black); border-radius: 0;
+      box-shadow: var(--sh-2);
+    }
+    .pillars-table th {
+      font-family: var(--font-mono); font-size: .68rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase; color: #000;
+      background: var(--yellow); text-align: left; padding: 12px 16px;
+      border-bottom: 2px solid var(--black);
+    }
+    .pillars-table th + th, .pillars-table td + td { border-left: 1px solid rgba(0,0,0,.18); }
+    .pillars-table td {
+      padding: 16px; vertical-align: top;
+      border-bottom: 1px solid rgba(0,0,0,.15);
+      font-size: .92rem; line-height: 1.55;
+    }
+    .pillars-table tbody tr:last-child td { border-bottom: 0; }
+    .pillars-table tbody tr { transition: background .12s ease-out; }
+    .pillars-table tbody tr:hover { background: var(--wash); }
+    .pillar-id { display: flex; align-items: center; gap: 10px; min-width: 150px; }
+    .pillar-num {
+      font-style: normal; font-family: var(--font-display); font-weight: 400; letter-spacing: 0;
+      width: 30px; height: 30px; flex: none;
+      background: var(--yellow); color: #000; border: 2px solid var(--black);
+      box-shadow: var(--sh-1); font-size: .95rem;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .pillar-name { display: block; color: var(--ink); font-weight: 800; font-size: .98rem; letter-spacing: -.01em; line-height: 1.3; }
+    .pillar-cov { font-size: .88rem; color: var(--body); }
+    .pillar-idea { display: block; font-size: .86rem; color: var(--body); }
+    .pillar-idea + .pillar-idea { margin-top: 7px; }
+    .pillar-cad {
+      display: inline-flex; white-space: nowrap;
+      font-family: var(--font-mono); font-size: .66rem; font-weight: 700;
+      letter-spacing: .05em; text-transform: uppercase;
+      color: var(--ink); background: var(--wash); border: 2px solid var(--black);
+      padding: 4px 9px; box-shadow: var(--sh-1);
+    }
+    .tips-label {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-family: var(--font-mono); font-weight: 700; color: var(--ink); font-size: .7rem;
+      letter-spacing: .12em; text-transform: uppercase; margin: 38px 0 14px;
+    }
+    .tips-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .tips-item {
+      background: #fff; border: 2px solid var(--black); border-radius: 0;
+      padding: 18px 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 9px;
+      box-shadow: var(--sh-1);
+      transition: translate .1s ease-out, box-shadow .1s ease-out, background .1s ease-out;
+    }
+    .tips-item:hover { translate: -2px -2px; background: var(--wash); box-shadow: var(--sh-2); }
+    .tips-item b { font-size: .93rem; color: var(--ink); font-weight: 800; line-height: 1.3; }
+    .tips-item p { font-size: .82rem; line-height: 1.5; }
+    @media (max-width: 899.98px) { .tips-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .tips-grid { grid-template-columns: 1fr; } .tips-label { margin-top: 30px; } }
+    @media print {
+      .pillars-scroll { overflow: visible; }
+      .pillars-table { min-width: 0; box-shadow: none; }
+      .pillars-table tbody tr, .tips-item { break-inside: avoid; }
+    }
   </style>
 <link rel="icon" type="image/png" data-dyn="" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAGcUlEQVR4AexbXWwUVRT+ZtrtDy222zZ0W2iDFLuFUNAgAY0gDxqNihITgxHjE+JLm4CJT8qjGmMUEogJ0cTEQCIPEn/RBx4ImoABwRZFKOWnBdoF2m5bStttd3c83+xud2Z/ut2ZJrC73czpnXvuueee75t77r3TdlXM8FNV5a511jRtd1a7Dzhd7jYpvVJqD4RUuxkLYzrAGBnrDGEhJQEV1cvWCchvA/m4CU3bDwVbxflKKculfDAuBYyFMW1ljIyVMTN2pPhMQ8DGfKeraa+mBE+Ijy0imXZtYezEAGzMTxa8mqjBucC90lnTexrQWhK1Z5ZOayEWYkoUdxwBztrGpyQxjkPDqkQdMlJHLCqO69hiAJgI0FkKKj+LTZlItl1lEGw6RgMyAwGSJ3n4RtqyEbzA0q8y6BgFq14Fpghwujy7wakSbsjaQjDqWMMAdQJC20U2LHhhVCkLrSWEOTwDZLvYkbJPlhlEMKvhU1Mm7vN2H8kWYlcDDuUlu54ytT+xqwhqGzIVgO24BbsqZ/pm244y1YGCZlW2vvpMjd923BrqOQP4JmXbV6Y4MMUpb5GqSZGDlTkCcvChmyDPzQATHTlYmZsBqR56c70P/+y5jBtfdiSUrv0d2PaMN85NcUEQv+7qStgn4mvvNo+pX+sLAwntj3zQjZLCoMk2Utm89i46v7gU1+/3D6/BVe6PmCUtbc+APPGwarEvboC6Kj+qywJxeiuK5vpx7NzUb6Vryj4SfkqblAbLF/lQXmIGu2bpGCpKzbqUjpIYKArw5tNDeO7RkSQW1tWzQkBtxSSW15lnweqGMeTnadYji+lZWhTEe5v7Z43UiHtLBGiCKygScTJP8pOzIFJn/i+TWRGpz1bprvVh12t3Zsud7scSASPjKnq90b81cB14smlMd8gfjbUTWFQRXYACQaD7joNNtoSp8OLqEbyy5q4tP8bOlggIBBVc6ik0+sEjNRNTq+4K2TnmFwvqsMWoT4VnKEpYWG2p4Gx79+V+1FVOWuof28kSAXRyrrsQ/oCsTqyIVM33Y4lrQu6AdY3m/O8ZcKBvOE9vm40fS6on9PVAjQ5v2a11ArqKMDASBcVFak3DOLgbGNcDRnahpwC+SctD0YVJmArPPzaCV9cNm/RWKpajujmQD0pkUAa1tnEUDy+YhMtpzv+zV4oiZpbK7j4H/JJ2xs5MhVY5OKXaao19Et1bJiAoAbXLLDA6bZAUeHbVCEqLovv/8GgeTnUWG83Svj9zuQhH20ri+nG8N9YPyW/14ppmrLBMAEcgsPHJaCKWlwTBqcldge2U27L4ddncATSB+PHhKtzod9ClSZoW+lDo0Ey6dCq2CPj7ahH670bXAZ7XuQUaAzh/oxCD96I2xrZ07i97CvDZj5UwEp5O/2S2tgjg3s4VPplz7hInO+xNf6Pv7048hN/OlhpVtu9tEcDT4GnJz2RRDI+pOCuzJFl7unqO94mkgt2UMo5riwA6+rNjHu7JQYf3scJd4uqt+LyNtUunfl3Wgd0/VYKHq3T6JbO1TUCn5ObgvcRuzlwpxthE4rZkAc1Ef/hkKBX4TjIT++lsbEd37bYDXKBiB2H+n79uPi7H2litMxU+/b4SV24VWHUx1c82AfTENIh9GjwlnrK5/9N3MmEqfC67gt1UmBUC/pUnPRoz1Zn/nb32n1AyAqj/4dR8/PJXKWLJZ9tMJSUBfOlZsaMBi95unBLWqY8McrS9BO6WpVPttN30Ub384TliAbR+5TK104a6qAWw90hFnE0iO2OfnV+7ULc9GhvtKevfXwzPYOo30JQEGAfLxvs5ArLxqaaDaW4GpMNWJtimG+PcDICGQeTqR7Cr8ruG7lzFT+z8J6lzOUuAhnMqVOV4zhIg2NW8SY3fD8hJDohd7eu72CPoD4nk2nWI2FWiVjR1D8tckghmlaAHbv13ElD2IWc+yr4QZkAngLi9HtdO2RbaeJ/VoqBNxxoGOUUAcMyPAN4S/ZBItl5DIYyCNYzQQADgvX2xHarG7w9kIwlDxKZjDINnYSKACm9Pxx8IYkNWpYNMewgmHRtBGiSOALaRJW9vzePIioVR2UcsxIQEn4QEhOyO+b2eC62yXTwh9Uw8Jxxi7MSgr28CItE1DQEhc24XXs/F1/P8WAhFeQcaDkpLu5SDUt73Sw9A3uqkZEwHGSNjZcyMXfTTXv8DAAD//+ZxoMIAAAAGSURBVAMA58VWAx9G7SwAAAAASUVORK5CYII="></head>
 <body id="top" class="" style="">
@@ -1238,6 +1302,7 @@
         <a href="#compare">Before &amp; after</a>
         <a href="#headlines">Headlines</a>
         <a href="#about">About</a>
+        <a href="#pillars">Pillars</a>
       </nav>
       <a class="btn btn-primary" data-linkedin="" href="https://www.linkedin.com/in/memoona-ferdos" target="_blank" rel="noopener">Message me</a>
     </div>
@@ -1966,6 +2031,99 @@ If that's the kind of profile worth following, connect with me here. If you're w
             <button type="button" class="btn btn-ghost" id="aboutBtn" style="padding:9px 18px;font-size:.82rem">Read it all</button>
             <span class="about-note">Fits the 2,600-character limit as-is.</span>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════ CONTENT PILLARS: what to post, mapped from his profile ══════════ -->
+  <section class="section soft" id="pillars">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Five <span class="free-hl">content pillars</span> to post around.</h2>
+        <p class="section-intro">Mapped from your profile and your hiring push — one table, two post ideas per pillar, nothing to overthink.</p>
+      </div>
+      <div class="pillars-scroll reveal in">
+        <table class="pillars-table">
+          <thead>
+            <tr>
+              <th scope="col">Pillar</th>
+              <th scope="col">What it covers</th>
+              <th scope="col">Post ideas</th>
+              <th scope="col">Cadence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="pillar-id"><i class="pillar-num">1</i><b class="pillar-name">Building in public</b></span></td>
+              <td><span class="pillar-cov">The journey itself — work in progress, wins, and what doesn't work yet.</span></td>
+              <td>
+                <span class="pillar-idea">"Week 3 of hiring my first content person — what I got wrong."</span>
+                <span class="pillar-idea">Build logs: screenshots, numbers, honest updates.</span>
+              </td>
+              <td><span class="pillar-cad">2x / wk</span></td>
+            </tr>
+            <tr>
+              <td><span class="pillar-id"><i class="pillar-num">2</i><b class="pillar-name">Lessons as I go</b></span></td>
+              <td><span class="pillar-cov">One specific lesson per post, earned the hard way.</span></td>
+              <td>
+                <span class="pillar-idea">"30 days of daily posting — what actually worked."</span>
+                <span class="pillar-idea">The mistake I keep seeing new posters make.</span>
+              </td>
+              <td><span class="pillar-cad">1x / wk</span></td>
+            </tr>
+            <tr>
+              <td><span class="pillar-id"><i class="pillar-num">3</i><b class="pillar-name">Apps &amp; product builds</b></span></td>
+              <td><span class="pillar-cov">The Fluper world — app projects, product calls, client lessons.</span></td>
+              <td>
+                <span class="pillar-idea">"Why most apps stall in the first 90 days."</span>
+                <span class="pillar-idea">The feature we cut — and what it saved us.</span>
+              </td>
+              <td><span class="pillar-cad">1x / wk</span></td>
+            </tr>
+            <tr>
+              <td><span class="pillar-id"><i class="pillar-num">4</i><b class="pillar-name">Hiring &amp; team</b></span></td>
+              <td><span class="pillar-cov">Behind-the-scenes of building the team: who, why, how.</span></td>
+              <td>
+                <span class="pillar-idea">"Why I hire for curiosity, not degrees."</span>
+                <span class="pillar-idea">What I actually read in a writing sample.</span>
+              </td>
+              <td><span class="pillar-cad">2x / mo</span></td>
+            </tr>
+            <tr>
+              <td><span class="pillar-id"><i class="pillar-num">5</i><b class="pillar-name">LinkedIn experiments</b></span></td>
+              <td><span class="pillar-cov">Test on your own profile first, then share the data.</span></td>
+              <td>
+                <span class="pillar-idea">"I rewrote my headline five times — here's what moved."</span>
+                <span class="pillar-idea">Month-end recap, real numbers.</span>
+              </td>
+              <td><span class="pillar-cad">1x / wk</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tips-label">Quick wins</p>
+      <div class="tips-grid">
+        <div class="tips-item reveal in">
+          <span class="gift-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 13v-2z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg></span>
+          <b>Start with the hiring story</b>
+          <p>Your content-specialist post is a ready-made story: why content, why now.</p>
+        </div>
+        <div class="tips-item reveal in">
+          <span class="gift-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg></span>
+          <b>Show, don't claim</b>
+          <p>Screenshots, numbers, work in progress — proof beats advice.</p>
+        </div>
+        <div class="tips-item reveal in">
+          <span class="gift-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></span>
+          <b>Hook in line one</b>
+          <p>The first 3 seconds decide the reach. Put the tension up front.</p>
+        </div>
+        <div class="tips-item reveal in">
+          <span class="gift-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
+          <b>Comment before you post</b>
+          <p>Fifteen minutes of real comments lifts everything you publish.</p>
         </div>
       </div>
     </div>
@@ -2765,7 +2923,7 @@ If that's the kind of profile worth following, connect with me here. If you're w
 
     /* ═══════════ 12. scroll spy + reveal on scroll ═══════════ */
     var navLinks = $$('.nav a');
-    var sectionIds = ['journey', 'map', 'compare', 'headlines', 'about'];
+    var sectionIds = ['journey', 'map', 'compare', 'headlines', 'about', 'pillars'];
     if ('IntersectionObserver' in window) {
       var spy = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
